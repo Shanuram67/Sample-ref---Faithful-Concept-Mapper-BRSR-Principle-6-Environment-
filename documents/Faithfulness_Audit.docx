@@ -1,0 +1,97 @@
+Faithful Concept Mapper – BRSR Principle 6 (Environment)
+Infosys Business Responsibility and Sustainability Report (2022–23)
+Submitted as part of the Data Research Intern Assignment
+1. Introduction
+
+The Business Responsibility and Sustainability Reporting (BRSR) Framework introduced by SEBI in 2021 strengthens the way Indian companies disclose Environmental, Social, and Governance (ESG) performance. This study evaluates how faithfully a leading Indian IT services company—Infosys Ltd—interprets and reports Principle 6 of the BRSR, which focuses on environmental responsibility. By comparing the mandatory and leadership indicators outlined by SEBI with the disclosures in the Infosys BRSR 2022–23, this document assesses how accurately the environmental concepts are represented, where they are well-implemented, and where their meaning may be diluted.
+
+The analysis adopts a “faithfulness mapping” approach, where BRSR Principle 6 concepts are aligned with corresponding disclosures in the company report. Each alignment is then evaluated using a drift score ranging from 0 to 3, where 0 indicates complete fidelity and 3 indicates vague or performative reporting. This approach provides a structured mechanism to identify both strengths and conceptual gaps in environmental disclosures.
+
+2. Purpose of the Study
+
+The primary goal of this study is to map SEBI’s Principle 6 environmental requirements to the evidence provided in the Infosys BRSR report, and assess whether the reported disclosures remain true to their intended meaning. This helps identify where the BRSR framework is being followed closely and where interpretations deviate due to omissions, broad generalisations, or narrative framing. The study ultimately aims to support more accurate, transparent, and meaningful ESG disclosures in the Indian IT sector.
+
+3. Faithfulness Audit of BRSR Principle 6
+3.1 Overview of Method
+
+For each major concept in Principle 6—energy use, renewable energy, water withdrawal and consumption, greenhouse gas emissions, air emissions, waste management, and Zero Liquid Discharge (ZLD)—the SEBI requirement was retrieved from the BRSR Framework (2021), and the corresponding disclosure was retrieved from the Infosys BRSR 2022–23. The two were compared to assess semantic fidelity.
+
+Each comparison was scored using the defined drift scale:
+
+0 – Verbatim alignment
+
+1 – Mostly faithful
+
+2 – Partially aligned
+
+3 – Vague or performative
+
+The resulting analysis forms the basis of the Sankey diagram and drift dashboard that accompany this report.
+
+3.2 Findings and Interpretation
+
+The analysis reveals that Infosys demonstrates very strong alignment with the BRSR Principle 6 requirements. For essential indicators such as energy usage, energy intensity, total electricity consumption, fuel consumption, and greenhouse gas emissions, the company presents clear, two-year tabulated values in the exact format and units specified by SEBI. The disclosures are supported by independent assurance, which makes the reporting even more reliable. These areas consistently receive a drift score of 0, indicating exact or near-exact adherence to the framework.
+
+Water withdrawal and consumption are also reported in the required structure, with a breakdown by water source and intensity per unit turnover. However, in this section Infosys equates total withdrawal and total consumption without contextual explanation, even though SEBI distinguishes between these concepts. While further details are provided later for water-stressed locations, the initial simplification introduces a slight drift, resulting in a score of 1.
+
+One of the most notable instances of partial alignment occurs in the disclosure regarding Zero Liquid Discharge (ZLD). Infosys reports “Yes” to implementing ZLD; however, the narrative clarifies that this applies only to major campuses, while leased office locations still discharge wastewater into municipal systems. This creates a mismatch between the binary “Yes” response and the nuanced reality, resulting in a drift score between 1 and 2.
+
+In the waste management section, Infosys presents thorough quantitative details, including hazardous and non-hazardous waste, recycling, reuse, and landfill disposal. The alignment is strong, but the aspirational statement “zero waste to landfills” contrasts with the data showing significant waste still being landfilled. This introduces a slight conceptual drift, and therefore a score of 1.
+
+Air emissions (non-GHG) and greenhouse gas emissions (Scope 1 and 2) are reported with full compliance, clear units, and independent assurance. These sections show no evidence of drift and are scored 0.
+
+Overall, Infosys demonstrates strong ESG reporting maturity, and most deviations observed are due to narrative optimism or broad generalisations rather than missing data.
+
+4. “BRSR Reality Check” – Summary Insight
+
+Infosys performs exceptionally well across the essential environmental indicators mandated by the BRSR. The company’s reporting is quantitatively rich, structurally consistent with SEBI’s templates, and repeatedly supported by external assurance, signalling a high level of transparency and methodological rigor.
+
+Where the report diverges from full fidelity is largely in the interpretation of qualitative indicators. Claims such as full ZLD implementation and zero waste to landfill introduce a softer narrative layer that does not perfectly align with the disclosed figures. These instances do not undermine the overall reporting quality but highlight areas where precision in wording would strengthen credibility.
+
+In summary, Infosys’ environmental disclosures under Principle 6 are mainly faithful, robust, and evidence-based, with minor gaps arising from ambiguities in interpretation rather than lack of data.
+
+5. Visual Outputs (Provided in Notebook & Attached PNGs)
+
+Two key analytical visualisations support the findings:
+
+Sankey Diagram:
+This diagram maps each Principle 6 concept to its corresponding disclosure in the Infosys BRSR. The thickness of each flow represents the degree of faithfulness—concepts with low drift scores appear as stronger, bolder connections.
+
+Color-Coded Drift Dashboard:
+A visual grid summarises the level of conceptual drift across Principle 6 indicators.
+
+Green indicates strong fidelity
+
+Yellow indicates minor drift
+
+Orange reflects partial alignment
+
+Red (not observed for Infosys) would indicate vague reporting
+
+These visualisations serve as quick-reference tools to highlight strengths and inconsistencies in Infosys’ reporting.
+
+6. Non-Hallucination Justification
+
+All findings in this document are based strictly on the content retrieved from:
+
+The SEBI BRSR Framework 2021 (Annexure I and II), which defines Principle 6 indicators and reporting structure.
+
+The Infosys Integrated Annual Report 2022–23 – BRSR section, which includes detailed tables on energy, water, waste, emissions, and narratives on ZLD, environmental management practices, and assurance.
+
+No numerical values, interpretations, or statements have been introduced beyond what appears in these official sources. Disclosures were cross-checked directly from the tables and textual explanations in the BRSR to ensure complete accuracy and eliminate hypothetical information.
+
+7. Deliverables
+
+This submission includes the following:
+
+A complete Faithfulness Audit of BRSR Principle 6 for Infosys, including drift scoring, contextual analysis, and citations.
+
+A Sankey diagram visualising the mapping from BRSR principles to Infosys' evidence.
+
+A Color-coded Drift Dashboard summarising alignment levels using a standardised drift scale.
+
+The “BRSR Reality Check” on-page summary of key insights.
+
+A GitHub repository / Jupyter notebook containing all code used for the data model, Sankey diagram, and drift dashboard.
+
+A separate Word document describing the AI, agentic workflow, and Retrieval-Augmented Generation (RAG) methods used to produce the mappings and visualisations.

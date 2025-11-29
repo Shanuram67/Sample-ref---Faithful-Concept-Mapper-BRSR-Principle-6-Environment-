@@ -1,0 +1,262 @@
+AI and RAG Concepts Used in the Faithful Concept Mapper System
+Supporting Document – Data Research Intern Assignment
+1. Introduction
+
+This document describes the Artificial Intelligence, Retrieval-Augmented Generation (RAG), and agentic workflows used to generate the BRSR Principle 6 Faithfulness Audit, including the Sankey diagram, drift dashboard, and evidence-based mappings. The methodology is designed to ensure high traceability, minimal hallucination, and complete alignment with official SEBI and company-reported documents.
+
+The system follows a modular, multi-step pipeline combining document ingestion, semantic retrieval, rule-based scoring, explainable comparison, and visual generation.
+
+2. System Architecture Overview
+
+The Faithful Concept Mapper uses a four-stage AI pipeline:
+
+Document Acquisition & Preprocessing
+
+Concept Ontology & Controlled RAG Retrieval
+
+AI-driven Semantic Comparison & Drift Scoring
+
+Structured Output → Visualisation + Reports
+
+This architecture ensures the LLM only answers from retrieved context, producing reliable, non-hallucinated outputs.
+
+3. Document Ingestion & Chunking
+3.1 Input Documents
+
+Two corpora were used:
+
+Corpus A: SEBI BRSR Framework 2021
+
+Corpus B: Infosys BRSR Report 2022–23
+
+3.2 Chunking Strategy
+
+Documents were split using a hybrid rule-based chunker:
+
+Tables → treated as standalone chunks
+(to preserve numerical fidelity and unit consistency)
+
+Narrative paragraphs → split by thematic boundaries
+(e.g., “Energy”, “Water”, “Waste”, “ZLD” sections)
+
+Metadata tags applied to each chunk:
+
+type: table / text
+
+section: principle6
+
+concept: energy / water / waste / emissions / zld
+
+This metadata enables targeted retrieval based on both meaning and document structure.
+
+4. Concept Ontology for BRSR Principle 6
+
+To standardize comparison, Principle 6 was decomposed into a fixed ontology of environmental concepts:
+
+Category	Description
+P6-E1 Energy	Energy consumption, intensity, electricity, fuel
+Renewables Split	Renewable vs non-renewable breakdown
+Water (P6-E3)	Withdrawal by source, consumption, intensity
+GHG Emissions	Scope 1, Scope 2, intensity
+Air Emissions (non-GHG)	NOx, SOx, PM, VOC, POP
+Waste	Hazardous, non-hazardous, recovery, disposal
+Zero Liquid Discharge (ZLD)	Coverage and implementation details
+Environmental Management	Policies, restoration efforts
+
+Each concept becomes a query node in the faithfulness mapping graph.
+
+5. Retrieval-Augmented Generation (RAG)
+
+RAG ensures the model never produces unsupported claims.
+
+5.1 Embedding & Vector Index
+
+Embeddings are computed for each chunk from both corpora.
+
+A vector store (FAISS-style or embedding-based lookup) is maintained.
+
+For each Principle 6 concept, a dual-retrieval is performed:
+
+Retrieve the most relevant SEBI requirement
+
+Retrieve the most relevant Infosys disclosure
+
+5.2 Controlled Retrieval Queries
+
+Each comparison query is structured:
+
+“Retrieve top SEBI chunks where concept = X AND top company chunks where concept = X.”
+
+This prevents hallucinated cross-links and ensures the LLM only uses exact excerpts.
+
+5.3 Top-k Filtering
+
+Typical top-k = 3 retrieval is used to ensure:
+
+Multiple perspectives
+
+No missing relevant evidence
+
+Avoid over-dependence on a single chunk
+
+All outputs explicitly list which chunks were used.
+
+6. AI Comparator Module
+
+The core of the system is an LLM-driven comparator agent that performs:
+
+6.1 Semantic Matching
+
+The agent answers three key questions for each P6 concept:
+
+Does the company disclosure address the SEBI requirement?
+
+Is it quantitatively aligned?
+
+Is the meaning preserved without marketing drift?
+
+6.2 Drift Scoring Algorithm
+
+A fixed scale ensures consistency:
+
+0 – Verbatim
+
+1 – Mostly Faithful
+
+2 – Partially Aligned
+
+3 – Vague or Performative
+
+Each drift score is justified with direct citations, not interpretations.
+
+6.3 Non-Hallucination Enforcement
+
+The comparator works under strict constraints:
+
+Responses must cite only retrieved chunks
+
+If information is not found → output: “Not disclosed in retrieved evidence.”
+
+No assumptions beyond text allowed
+
+Numbers must match original tables exactly
+
+This ensures perfect auditability.
+
+7. Structured Output Layer
+
+Every comparison generates a JSON object:
+
+{
+  "concept": "P6-E1 Energy",
+  "sebi_requirement": "...",
+  "company_disclosure": "...",
+  "drift_score": 0,
+  "justification": "...",
+  "evidence": {
+    "sebi_quote": "...",
+    "company_quote": "..."
+  }
+}
+
+
+These JSON objects are then converted into:
+
+A CSV mapping file (mapping_p6.csv)
+
+A dataframe for Sankey diagram weights
+
+A dataframe for the drift dashboard
+
+This structure eliminates ambiguity and allows reproducibility.
+
+8. Visual Generation (Agentic Tools)
+
+Two visual tools are produced using Python:
+
+8.1 Sankey Diagram Agent
+
+Converts SEBI → Company mapping into flows
+
+Link thickness = 1 / (1 + drift)
+
+Color-coding based on drift score
+
+Shows how faithfully each P6 concept maps to actual disclosures
+
+8.2 Drift Dashboard Agent
+
+Summarises drift scores per concept
+
+Uses color scale:
+
+Green → 0
+
+Yellow → 1
+
+Orange → 2
+
+Red → 3
+
+Both outputs are exported using Plotly + Kaleido to PNG format for embedding in the Word report.
+
+9. Agentic Workflow Design
+
+The system uses a multi-agent orchestration pattern, typical for RAG pipelines:
+
+Agent 1 — Retriever Agent
+
+Fetches top SEBI & company chunks
+
+Ensures correct concept tagging
+
+Agent 2 — Comparator Agent
+
+Performs drift evaluation
+
+Generates structured JSON output
+
+Agent 3 — Visualizer Agent
+
+Reads JSON/CSV
+
+Creates Sankey + Drift Dashboard outputs
+
+This separation of responsibilities ensures reliability, explainability, and clean handoff between stages.
+
+10. Error Handling and Validation
+10.1 Consistency Checks
+
+Schema validation for drift table
+
+Verification of numeric consistency in tables
+
+Range checks (drift ∈ {0,1,2,3})
+
+10.2 Duplicate Detection
+
+Prevents double-counting when multiple disclosures address the same SEBI requirement
+
+10.3 Missing Evidence Flagging
+
+If the company fails to disclose a required item, the system outputs:
+
+“No direct evidence found in the retrieved BRSR sections.”
+
+11. Benefits of This AI-RAG Approach
+
+This approach enables:
+
+Full traceability from SEBI principle → evidence → score
+
+No guesswork — everything grounded in actual documents
+
+Visual clarity for auditors and analysts
+
+Context-controlled LLM outputs ensuring accurate ESG analysis
+
+Repeatability for multiple companies (Infosys, TCS, Wipro, etc.)
+
+12. Conclusion
+
+The AI and RAG framework used in this analysis ensures a rigorous, evidence-grounded evaluation of SEBI’s BRSR Principle 6 disclosures. By combining retrieval, structured comparison, and visual analytics, the system provides a scalable, transparent, and audit-ready mechanism for assessing ESG reporting fidelity in the Indian IT sector.

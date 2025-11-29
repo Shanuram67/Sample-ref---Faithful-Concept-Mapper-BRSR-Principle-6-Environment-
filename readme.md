@@ -43,9 +43,7 @@ This repository contains all code, data structures, and visual elements used to 
 ├── 📁 documents/
 │   ├── Faithfulness_Audit.docx    # Main submission document
 │   └── AI_RAG_Concepts.docx       # Second required document (Agentic + RAG concepts)
-│
-└── 📁 scripts/
-    └── sankey_generator.py        # Modular code for diagram creation (optional)
+                                  # Modular code for diagram creation (optional)
 ```
 
 ---
@@ -179,10 +177,6 @@ Reuse permitted with citation.
 
 ---
 
-## **📬 Contact**
-
-For queries or collaboration:
-**Christoper — Data Research Intern Applicant**
 
 ---
 
